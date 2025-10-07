@@ -47,17 +47,17 @@ export default defineConfig((/* ctx */) => {
 
       // rebuildCache: true, // rebuilds Vite/linter/etc cache on startup
 
-      publicPath: '/',
-      // analyze: true,
+      publicPath: process.env.NODE_ENV === 'production' ? '/65123456-john-doe/' : '/',
+      distDir: 'dist/spa',
       env: {
         APP_NAME: 'John Doe Portfolio',
-        VERSION: '1.0.0'
+        VERSION: '1.0.0',
+        BUILD_DATE: new Date().toISOString()
       },
+      minify: true,
       // rawDefine: {}
       // ignorePublicFolder: true,
-      // minify: false,
       // polyfillModulePreload: true,
-      // distDir
 
       // extendViteConf (viteConf) {},
       // viteVuePluginOptions: {},
